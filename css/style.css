@@ -743,7 +743,10 @@ section { position: relative; }
   will-change: transform;
 }
 .stack-card .num { font-size: 12px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; display: flex; justify-content: space-between; }
-.stack-card .display { font-size: clamp(52px, 7.4vw, 118px); line-height: 1; letter-spacing: 0.025em; color: inherit; }
+/* sized from the card itself (cqi/cqh), so the longest word ("progression") always fits inside */
+.stack-card { container-type: size; }
+.stack-card .display { font-size: clamp(40px, 4.8vw, 80px); font-size: min(17.5cqi, 21cqh, 118px); line-height: 1.12; letter-spacing: 0.025em; color: inherit; }
+.stack-intro .display { line-height: 1.08; }
 .stack-card.c1 { background: var(--color-black); color: var(--color-paper-white); }
 .stack-card.c2 { background: var(--color-ink-teal); color: var(--color-mint-signal); }
 .stack-card.c3 { background: var(--color-mint-signal); color: var(--color-charcoal); }
