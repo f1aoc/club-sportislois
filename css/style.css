@@ -118,10 +118,15 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .lead { font-size: 16px; line-height: 1.43; max-width: 46ch; }
 .muted { opacity: 0.72; }
 
-/* line mask for text reveals */
-.line-mask { display: block; overflow: hidden; padding: 0.02em 0 0.03em; }
-.display .line-mask + .line-mask { margin-top: 0.02em; }
-.line-mask > span { display: block; will-change: transform; }
+/* line mask for text reveals — the extra top padding leaves room for capital accents (É, Ê),
+   the negative margin cancels it so the lines stay where they were */
+.line-mask { display: block; overflow: hidden; padding: 0.22em 0 0.03em; margin-top: -0.2em; }
+.display .line-mask + .line-mask { margin-top: -0.1em; } /* accents must not touch the line above */
+.stack-intro .display .line-mask + .line-mask { margin-top: -0.18em; }
+.line-mask > span { display: block; will-change: transform; padding-bottom: 0.16em; margin-bottom: -0.16em; } /* taller box = the accent is fully hidden before the reveal */
+/* Inter sub-lines need no extra room (fitHero() measures them) */
+.bridge .line-mask { padding-top: 0.02em; margin-top: 0; }
+.bridge .line-mask > span { padding-bottom: 0; margin-bottom: 0; }
 
 /* ---------- Buttons / pills / tags -------------------------------------- */
 
@@ -489,6 +494,8 @@ section { position: relative; }
   -webkit-background-clip: text; background-clip: text;
   transition: background-position .8s var(--ease-out);
   width: max-content; max-width: 100%;
+  /* the fill only covers the box: extend it over capital accents without moving the word */
+  padding-top: 0.28em; margin-top: -0.28em !important; pointer-events: none; /* !important: beats the inline margin */
 }
 .exp-item.is-active .exp-word,
 .exp-item:hover .exp-word { background-position: 0 0; }
@@ -827,9 +834,9 @@ section { position: relative; }
 .ch-verbs {
   position: relative; overflow: hidden; min-width: 0;
   font-family: var(--font-display); text-transform: uppercase; color: var(--color-black);
-  font-size: clamp(50px, 8.4vw, 148px); line-height: 1; height: 1.12em; letter-spacing: 0.018em;
+  font-size: clamp(50px, 8.4vw, 148px); line-height: 1; height: 1.27em; margin-top: -0.15em; letter-spacing: 0.018em; /* room for capital accents */
 }
-.ch-verb { position: absolute; left: 0; top: 0.06em; margin: 0; white-space: nowrap; font: inherit; color: inherit; letter-spacing: inherit; }
+.ch-verb { position: absolute; left: 0; top: 0.21em; margin: 0; white-space: nowrap; font: inherit; color: inherit; letter-spacing: inherit; }
 .ch-num { font-size: 12px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 12px; color: var(--color-slate); }
 .ch-descs { position: relative; min-height: 170px; margin-top: clamp(16px, 3vh, 32px); max-width: 46ch; }
 .ch-desc { position: absolute; inset: 0 auto auto 0; }
