@@ -16,6 +16,7 @@
   // wrap each character in a span.char (spaces kept)
   function splitChars(el) {
     const text = el.textContent;
+    el.setAttribute('role', 'img'); // aria-label is ignored on a plain span
     el.setAttribute('aria-label', text);
     el.innerHTML = [...text]
       .map(c => `<span class="char" aria-hidden="true">${c === ' ' ? '&nbsp;' : c}</span>`)

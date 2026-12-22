@@ -12,6 +12,7 @@ Coaching inclus • Tarifs sans engagement • Remise en forme • Musculation.
 | `services.html` | Services |
 | `contact.html` | Contact |
 | `mentions-legales.html` | Mentions légales |
+| `404.html` | Page introuvable (liens absolus : domaine à la racine) |
 
 ## Technique
 

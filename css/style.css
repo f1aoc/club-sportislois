@@ -1075,11 +1075,13 @@ section { position: relative; }
   box-shadow: none !important; cursor: pointer; transition: background .3s, color .3s !important;
 }
 #termsfeed-com---nb .cc-nb-okagree,
+#termsfeed-com---nb .cc-nb-reject,
 #termsfeed-com---preferences-center .cc-cp-foot-save {
   background: var(--color-lavender-shock) !important; color: var(--color-deep-plum) !important;
   border: 1px solid var(--color-lavender-shock) !important;
 }
 #termsfeed-com---nb .cc-nb-okagree:hover,
+#termsfeed-com---nb .cc-nb-reject:hover,
 #termsfeed-com---preferences-center .cc-cp-foot-save:hover { background: var(--color-paper-white) !important; border-color: var(--color-paper-white) !important; }
 #termsfeed-com---nb .cc-nb-changep {
   background: transparent !important; color: var(--color-lavender-shock) !important;
